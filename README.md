@@ -1,38 +1,27 @@
-# PHP Registration & Login System
+## About
 
-A simple, secure user registration and login system built with PHP, MySQL, and Nginx, running on WSL (Windows Subsystem for Linux).
+MyBlog is a full-stack content management system built from scratch using core PHP,
+MySQL and Nginx on Ubuntu (WSL). It was built as a learning project covering everything
+from server setup and database design to session-based authentication and dynamic
+content management.
 
-## Features
+### What it covers
+- User registration and login with hashed passwords and prepared statements
+- Full user profiles with avatar upload, bio, social links and personal details
+- Blog post creation, editing and publishing with draft/published workflow
+- Category and tag system for organising and filtering posts
+- Public blog listing with search, category filter, tag filter and pagination
+- Per-post view with reading time, view counter and comment section
+- Author dashboard with stats (total posts, views, comments), recent activity and quick actions
+- Clean separation of logic and templates across all pages
 
-- User registration with validation (required fields, email format, password match, minimum length)
-- Secure password storage using PHP's `password_hash()` / `password_verify()`
-- SQL injection protection via prepared statements (`mysqli`)
-- Session-based authentication
-- Protected dashboard page (redirects to login if not authenticated)
-- Logout functionality
+### Built with
+- **PHP 8.3** — server-side logic and templating
+- **MySQL 8** — relational database
+- **Nginx + PHP-FPM** — web server stack
+- **Ubuntu on WSL** — development environment
+- **Vanilla CSS** — no frameworks, hand-written styles
 
-## Tech Stack
-
-- **OS**: WSL (Ubuntu)
-- **Web server**: Nginx
-- **App server**: PHP-FPM (PHP 8.3)
-- **Database**: MySQL
-- **Language**: PHP
-
-## Project Structure
-
-Project files live in `~/PHP` and are symlinked into Nginx's web root (`/var/www/html`):
-
-```
-~/PHP/
-├── db.example.php  # Template DB config (committed)
-├── db.php          # Real DB config with credentials (gitignored)
-├── register.php    # Registration form + handling
-├── login.php       # Login form + handling
-├── dashboard.php   # Protected page (requires login)
-├── logout.php      # Destroys session and logs out
-└── .gitignore
-```
 
 ## Setup Instructions
 
