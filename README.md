@@ -41,30 +41,6 @@ sudo service php8.3-fpm start   # adjust version number to match your install
 sudo service php8.3-fpm start
 ```
 
-### 3. Create the database
-
-```bash
-sudo mysql -u root -p
-```
-
-```sql
-CREATE DATABASE app_db;
-USE app_db;
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'choose_a_strong_password';
-GRANT ALL PRIVILEGES ON app_db.* TO 'app_user'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
-```
-
 ### 4. Configure database credentials
 
 This repo ships a `db.example.php` template instead of a real `db.php` (which is gitignored to avoid committing credentials).
