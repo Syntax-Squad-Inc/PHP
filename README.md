@@ -125,6 +125,122 @@ sudo service nginx reload
   - HTTPS (TLS) termination
   - Environment-based config instead of hardcoded credentials in `db.php`
 
-## License
 
-For personal/educational use.
+
+-- ============================================================
+-- MyBlog — Full Database Schema
+-- Run this in MySQL: sudo mysql -u root -p
+-- ============================================================
+
+CREATE DATABASE IF NOT EXISTS app_db;
+USE app_db;
+
+-- ============================================================
+-- USERS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS users (
+    id              INT AUTO_INCREMENT PRIMARY KEY,
+    username        VARCHAR(50)  NOT NULL UNIQUE,
+    email           VARCHAR(100) NOT NULL UNIQUE,
+    password        VARCHAR(255) NOT NULL,
+    full_name       VARCHAR(100) DEFAULT NULL,
+    bio             TEXT         DEFAULT NULL,
+    avatar          VARCHAR(255) DEFAULT NULL,
+    phone           VARCHAR(20)  DEFAULT NULL,
+    website         VARCHAR(255) DEFAULT NULL,
+    location        VARCHAR(100) DEFAULT NULL,
+    date_of_birth   DATE         DEFAULT NULL,
+    gender          ENUM('male','female','other','prefer_not_to_say') DEFAULT NULL,
+    twitter         VARCHAR(100) DEFAULT NULL,
+    instagram       VARCHAR(100) DEFAULT NULL,
+    linkedin        VARCHAR(100) DEFAULT NULL,
+    created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============================================================
+-- CATEGORIES
+-- ============================================================
+CREATE TABLE IF NOT EXISTS categories (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL UNIQUE,
+    slug        VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT         DEFAULT NULL,
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============================================================
+-- POSTS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS posts (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    user_id     INT          NOT NULL,
+    category_id INT          DEFAULT NULL,
+    title       VARCHAR(255) NOT NULL,
+    slug        VARCHAR(255) NOT NULL UNIQUE,
+    content     TEXT         NOT NULL,
+    status      ENUM('draft','published') DEFAULT 'draft',
+    views       INT          DEFAULT 0,
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id)     REFERENCES users(id)      ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+);
+
+-- ============================================================
+-- TAGS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS tags (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL UNIQUE,
+    slug       VARCHAR(100) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============================================================
+-- POST TAGS (pivot)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS post_tags (
+    post_id INT NOT NULL,
+    tag_id  INT NOT NULL,
+    PRIMARY KEY (post_id, tag_id),
+    FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+    FOREIGN KEY (tag_id)  REFERENCES tags(id)  ON DELETE CASCADE
+);
+
+-- ============================================================
+-- COMMENTS
+-- ============================================================
+CREATE TABLE IF NOT EXISTS comments (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    post_id    INT  NOT NULL,
+    user_id    INT  NOT NULL,
+    content    TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (post_id) REFERENCES posts(id)   ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id)   ON DELETE CASCADE
+);
+
+-- ============================================================
+-- SEED — starter categories
+-- ============================================================
+INSERT IGNORE INTO categories (name, slug) VALUES
+    ('Technology', 'technology'),
+    ('Lifestyle',  'lifestyle'),
+    ('Travel',     'travel'),
+    ('Food',       'food'),
+    ('Health',     'health'),
+    ('Business',   'business');
+
+-- ============================================================
+-- SUMMARY
+-- users        — accounts, profiles, social links
+-- categories   — one category per post
+-- posts        — blog posts with status, views, slug
+-- tags         — reusable labels
+-- post_tags    — many-to-many posts <-> tags
+-- comments     — comments on published posts
+-- ============================================================
+
+
+
+

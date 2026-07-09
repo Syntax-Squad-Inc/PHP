@@ -72,7 +72,8 @@
                         <td><?php echo date('d M Y', strtotime($post['created_at'])); ?></td>
                         <td class="actions-cell">
                             <a href="post_edit.php?id=<?php echo $post['id']; ?>" class="action-link edit">Edit</a>
-                            <a href="view_post.php?slug=<?php echo $post['slug'] ?? $post['id']; ?>" class="action-link view" target="_blank">View</a>
+                            <a href="view_post.php?slug=<?php echo htmlspecialchars($post['slug']); ?>" class="action-link view" target="_blank">View</a>
+                            <!-- <a href="view_post.php?slug=<?php echo $post['slug'] ?? $post['id']; ?>" class="action-link view" target="_blank">View</a> -->
                         </td>
                     </tr>
                 <?php endforeach; ?>
